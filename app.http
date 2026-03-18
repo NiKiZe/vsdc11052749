@@ -1,0 +1,28 @@
+@host = https://localhost:7130
+
+### Get Data
+
+// @name datagetter
+GET {{host}}/data
+Accept: application/json
+
+### Use Data - Capture the entire response body and use in next request - this fails
+POST {{host}}/data
+Content-Type: application/json
+{
+    "data": "{{datagetter.response.body.$}} more data"
+}
+
+### Use Data workaround - invalid sent data
+POST {{host}}/data
+Content-Type: application/json
+{
+    "data": "{{datagetter.response.body.*}} more data"
+}
+
+### Use Data workaround - but we wanted the raw string to maybe do modifications
+POST {{host}}/data
+Content-Type: application/json
+{
+    "data": {{datagetter.response.body.*}}
+}
